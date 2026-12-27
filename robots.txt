@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://memorie.eu.cc/sitemap.xml
