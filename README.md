@@ -107,7 +107,7 @@
 | --- | --- | --- |
 | 主数据同步与重建 | `10 0,6,12,18 * * *`（每 6 小时） | `/opt/memorie/sync.py`：同步公开日历 + 重建 `events.json`、`memorie-events.csv`、`index.html`（预渲染）、`rss.xml`、`sitemap.xml` |
 | 新闻抓取 | `47 6,18 * * *` | `/opt/memorie/news.py` → `news.json` |
-| GitHub 镜像同步 | 每 2 小时 | `/opt/sync-github.sh`：来源站有变更才 commit & push 到 `main` |
+| GitHub 镜像同步 | 每 2 小时 | 自动同步任务从公开主站抓取最新静态档（剥除 Cloudflare beacon、改相对路径），有变更才 commit & push 到 `main` |
 
 - 数据唯一来源是洛杉矶 VPS 上的原始站；本仓库为其**镜像快照**，请勿直接提交自动生成的数据档，变更会在下次同步时被覆盖。
 - 同步脚本只提交公开静态文件（排除 `*.bak*` 备份），并把 HTML 内以 `/` 开头的资源路径改写为相对路径，以兼容 GitHub Pages 子路径。
